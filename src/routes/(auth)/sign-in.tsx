@@ -1,12 +1,11 @@
 import { z } from 'zod'
-import { createFileRoute } from '@tanstack/react-router'
-import { SignIn } from '@/features/auth/sign-in'
+import { createFileRoute, Navigate } from '@tanstack/react-router'
 
 const searchSchema = z.object({
   redirect: z.string().optional(),
 })
 
 export const Route = createFileRoute('/(auth)/sign-in')({
-  component: SignIn,
+  component: () => <Navigate to='/clerk/sign-in' replace />,
   validateSearch: searchSchema,
 })

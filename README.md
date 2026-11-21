@@ -29,6 +29,20 @@ pnpm dev
 bun dev
 ```
 
+## Google sign-in
+
+The `/sign-in` page uses the existing Clerk integration. To enable Google sign-in:
+
+1. Copy `.env.example` to `.env` and set `VITE_CLERK_PUBLISHABLE_KEY` to the
+   Publishable Key from your Clerk application.
+2. In the Clerk Dashboard, enable Google under social connections. If using
+   custom Google OAuth credentials, add the Client ID and Client Secret in
+   Clerk and register the redirect URI shown by Clerk in Google Cloud Console.
+3. Restart the development server.
+
+Do not commit `.env` or share the Google Client Secret. The Publishable Key is
+public configuration; the Google Client Secret must remain private.
+
 ## Author 
 ```
 Design and code is completely written by Sat Naing and development team. 
