@@ -1,5 +1,6 @@
 import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
 import { Logo } from '@/assets/logo'
+import dashboardPreview from '@/features/auth/sign-in/assets/dashboard-light.png'
 
 /* eslint-disable react-refresh/only-export-components */
 export const Route = createFileRoute('/clerk/(auth)')({
@@ -8,75 +9,69 @@ export const Route = createFileRoute('/clerk/(auth)')({
 
 function ClerkAuthLayout() {
   return (
-    <main className='min-h-svh bg-[#e9f8f6] p-3 sm:p-6 lg:p-10 dark:bg-slate-950'>
-      <div className='relative mx-auto grid min-h-[calc(100svh-1.5rem)] max-w-[1440px] overflow-hidden rounded-[28px] border border-teal-900/10 bg-white/80 shadow-[0_24px_80px_-28px_rgba(15,23,42,0.18)] backdrop-blur sm:min-h-[calc(100svh-3rem)] lg:min-h-[calc(100svh-5rem)] lg:grid-cols-2 dark:border-white/10 dark:bg-slate-950/80'>
-        <header className='absolute inset-x-0 top-0 z-20 flex h-20 items-center px-6 sm:px-10 lg:px-12'>
+    <main
+      dir='ltr'
+      className='grid min-h-svh w-full grid-cols-1 bg-[#e8f8f6] lg:grid-cols-2'
+    >
+      <section className='relative flex min-h-svh items-center justify-center bg-[#fbfefd] px-6 py-24 sm:px-10 lg:px-14'>
+        <header className='absolute top-7 left-6 sm:top-9 sm:left-10 lg:left-12'>
           <Link to='/' className='flex w-fit items-center gap-3'>
             <span className='flex size-10 items-center justify-center rounded-xl bg-teal-600 text-white shadow-sm shadow-teal-900/15'>
               <Logo className='size-5' />
             </span>
             <span className='leading-tight'>
-              <span className='block font-semibold tracking-tight'>
+              <span className='block font-semibold tracking-tight text-slate-950'>
                 Shadcn Admin
               </span>
-              <span className='text-xs text-muted-foreground'>
+              <span className='text-xs text-slate-500'>
                 Management workspace
               </span>
             </span>
           </Link>
         </header>
 
-        <section className='flex min-h-[calc(100svh-1.5rem)] items-center justify-center px-5 pt-28 pb-10 sm:min-h-[calc(100svh-3rem)] sm:px-10 lg:min-h-[calc(100svh-5rem)] lg:px-12'>
-          <div className='w-full max-w-[420px]'>
-            <Outlet />
-          </div>
-        </section>
+        <div className='w-full max-w-[420px]'>
+          <Outlet />
+        </div>
 
-        <aside className='relative hidden min-h-[calc(100svh-5rem)] flex-col items-center justify-center overflow-hidden bg-[#f4fbfa] px-8 pt-24 pb-12 lg:flex dark:bg-slate-900'>
-          <div
-            aria-hidden='true'
-            className='pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(45,180,177,0.18),transparent_58%)]'
-          />
-          <div
-            aria-hidden='true'
-            className='pointer-events-none absolute top-1/2 left-1/2 size-[min(70vw,38rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-200/40 blur-3xl dark:bg-teal-900/20'
-          />
-          <div className='relative z-10 mb-8 max-w-md text-center'>
-            <p className='text-sm font-medium text-teal-700 dark:text-teal-300'>
-              Your workspace, at a glance
+        <p className='absolute right-6 bottom-5 left-6 text-center text-xs text-slate-500'>
+          Secure access to your workspace
+        </p>
+      </section>
+
+      <aside className='relative hidden min-h-svh items-center justify-center overflow-hidden bg-[#e8f8f6] px-8 py-16 lg:flex'>
+        <div
+          aria-hidden='true'
+          className='pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_35%,rgba(45,180,177,0.2),transparent_58%)]'
+        />
+        <div className='relative z-10 flex w-full max-w-[680px] flex-col items-center text-center'>
+          <div className='mb-5 max-w-md'>
+            <p className='text-sm font-semibold tracking-wide text-teal-700'>
+              YOUR WORKSPACE, AT A GLANCE
             </p>
-            <h1 className='mt-3 text-3xl font-semibold tracking-tight'>
+            <h1 className='mt-3 text-3xl font-semibold tracking-tight text-slate-950 xl:text-4xl'>
               Everything in its place.
             </h1>
-            <p className='mt-3 text-sm leading-6 text-muted-foreground'>
+            <p className='mt-3 text-sm leading-6 text-slate-600'>
               A clearer way to manage your dashboard, tasks, and team.
             </p>
           </div>
 
-          <div className='relative z-10 w-full max-w-[560px]'>
-            <div className='overflow-hidden rounded-[24px] border border-white/80 bg-white/80 p-2 shadow-[0_28px_70px_-30px_rgba(15,23,42,0.3)] dark:border-white/10 dark:bg-slate-950/70'>
-              <img
-                src='/images/shadcn-admin.png'
-                className='aspect-[16/11] w-full rounded-[18px] object-cover object-[88%_center] dark:brightness-90'
-                width={2000}
-                height={1000}
-                alt='Shadcn Admin dashboard preview'
-              />
-            </div>
-            <div className='absolute -bottom-5 left-6 flex items-center gap-3 rounded-xl border bg-background/95 px-4 py-3 shadow-lg backdrop-blur'>
-              <span className='flex size-9 items-center justify-center rounded-lg bg-teal-600/10 text-teal-700 dark:text-teal-300'>
-                <Logo className='size-5' />
-              </span>
-              <span>
-                <span className='block text-sm font-medium'>Shadcn Admin</span>
-                <span className='block text-xs text-muted-foreground'>
-                  Dashboard · Tasks · Analytics
-                </span>
-              </span>
-            </div>
+          <div className='relative flex w-full justify-center'>
+            <div
+              aria-hidden='true'
+              className='pointer-events-none absolute top-1/2 left-1/2 size-[min(70vw,38rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-200/50 blur-3xl'
+            />
+            <img
+              src={dashboardPreview}
+              className='relative z-10 max-h-[68svh] w-full object-contain drop-shadow-[0_30px_35px_rgba(15,23,42,0.12)]'
+              width={1024}
+              height={1151}
+              alt='Shadcn Admin dashboard preview'
+            />
           </div>
-        </aside>
-      </div>
+        </div>
+      </aside>
     </main>
   )
 }
