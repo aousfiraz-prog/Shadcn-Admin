@@ -17,6 +17,36 @@ export const Route = createFileRoute('/clerk')({
 // Import your Publishable Key
 const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
 
+const clerkAppearance = {
+  variables: {
+    borderRadius: 'var(--radius)',
+    colorBackground: 'var(--card)',
+    colorInputBackground: 'var(--background)',
+    colorInputText: 'var(--foreground)',
+    colorPrimary: 'var(--primary)',
+    colorText: 'var(--foreground)',
+    colorTextSecondary: 'var(--muted-foreground)',
+  },
+  elements: {
+    rootBox: 'w-full',
+    cardBox: 'w-full',
+    card: 'w-full rounded-2xl border border-border bg-card shadow-lg shadow-black/5',
+    headerTitle: 'text-2xl font-semibold tracking-tight',
+    headerSubtitle: 'text-muted-foreground',
+    formFieldLabel: 'font-medium text-foreground',
+    formFieldInput: 'h-11 border-border bg-background shadow-none',
+    formButtonPrimary: 'h-11 font-semibold shadow-none',
+    socialButtonsBlockButton:
+      'h-11 border-border bg-background text-foreground shadow-none hover:bg-accent',
+    socialButtonsBlockButtonText: 'font-medium',
+    dividerLine: 'bg-border',
+    dividerText: 'text-muted-foreground',
+    footer: 'bg-transparent',
+    footerActionText: 'text-muted-foreground',
+    footerActionLink: 'font-medium text-primary hover:text-primary/80',
+  },
+}
+
 function RouteComponent() {
   if (!PUBLISHABLE_KEY) {
     return <MissingClerkPubKey />
@@ -25,6 +55,7 @@ function RouteComponent() {
   return (
     <ClerkProvider
       publishableKey={PUBLISHABLE_KEY}
+      appearance={clerkAppearance}
       afterSignOutUrl='/clerk/sign-in'
       signInUrl='/clerk/sign-in'
       signUpUrl='/clerk/sign-up'

@@ -4,11 +4,6 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 export const Route = createFileRoute('/clerk/(auth)/sign-in')({
   component: () => (
-    <SignIn
-      initialValues={{
-        emailAddress: 'your_mail+shadcn_admin@gmail.com',
-      }}
-      fallback={<Skeleton className='h-120 w-100' />}
-    />
+    <SignIn fallback={<Skeleton className='h-[420px] w-full rounded-2xl' />} />
   ),
 })
