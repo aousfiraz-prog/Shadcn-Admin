@@ -14,6 +14,7 @@ import { DirectionProvider } from './context/direction-provider'
 import { LanguageProvider } from './lib/i18n'
 import { FontProvider } from './context/font-provider'
 import { ThemeProvider } from './context/theme-provider'
+import { MaintenanceError } from '@/features/errors/maintenance-error'
 // Generated Routes
 import { routeTree } from './routeTree.gen'
 // Styles
@@ -45,6 +46,12 @@ const queryClient = new QueryClient({
           if (error.response?.status === 304) {
             toast.error('Content not modified!')
           }
+          if ([500, 502, 503, 504].includes(error.response?.status ?? 0)) {
+            toast.error('الخدمة غير متاحة مؤقتًا!')
+            if (import.meta.env.PROD) {
+              router.navigate({ to: '/503' })
+            }
+          }
         }
       },
     },
@@ -58,11 +65,10 @@ const queryClient = new QueryClient({
           const redirect = `${router.history.location.href}`
           router.navigate({ to: '/sign-in', search: { redirect } })
         }
-        if (error.response?.status === 500) {
-          toast.error('Internal Server Error!')
-          // Only navigate to error page in production to avoid disrupting HMR in development
+        if ([500, 502, 503, 504].includes(error.response?.status ?? 0)) {
+          toast.error('الخدمة غير متاحة مؤقتًا!')
           if (import.meta.env.PROD) {
-            router.navigate({ to: '/500' })
+            router.navigate({ to: '/503' })
           }
         }
         if (error.response?.status === 403) {
@@ -92,19 +98,25 @@ declare module '@tanstack/react-router' {
 const rootElement = document.getElementById('root')!
 if (!rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement)
+  const maintenanceMode = import.meta.env.VITE_MAINTENANCE_MODE === 'true'
+
   root.render(
     <StrictMode>
-      <QueryClientProvider client={queryClient}>
-        <ThemeProvider>
-          <FontProvider>
-            <DirectionProvider>
-              <LanguageProvider>
-                <RouterProvider router={router} />
-              </LanguageProvider>
-            </DirectionProvider>
-          </FontProvider>
-        </ThemeProvider>
-      </QueryClientProvider>
+      {maintenanceMode ? (
+        <MaintenanceError />
+      ) : (
+        <QueryClientProvider client={queryClient}>
+          <ThemeProvider>
+            <FontProvider>
+              <DirectionProvider>
+                <LanguageProvider>
+                  <RouterProvider router={router} />
+                </LanguageProvider>
+              </DirectionProvider>
+            </FontProvider>
+          </ThemeProvider>
+        </QueryClientProvider>
+      )}
     </StrictMode>
   )
 }
