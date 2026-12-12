@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: shadcn-admin-integrations-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm run api:start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: TOKEN_ENCRYPTION_KEY
+        sync: false
+      - key: CLERK_SECRET_KEY
+        sync: false
+      - key: APP_ORIGIN
+        sync: false
+      - key: API_PUBLIC_URL
+        sync: false
