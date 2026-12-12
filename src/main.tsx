@@ -15,6 +15,7 @@ import { LanguageProvider } from './lib/i18n'
 import { FontProvider } from './context/font-provider'
 import { ThemeProvider } from './context/theme-provider'
 import { MaintenanceError } from '@/features/errors/maintenance-error'
+import { ClerkProvider } from '@clerk/react'
 // Generated Routes
 import { routeTree } from './routeTree.gen'
 // Styles
@@ -99,6 +100,7 @@ const rootElement = document.getElementById('root')!
 if (!rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement)
   const maintenanceMode = import.meta.env.VITE_MAINTENANCE_MODE === 'true'
+  const clerkPublishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
 
   root.render(
     <StrictMode>
@@ -106,15 +108,23 @@ if (!rootElement.innerHTML) {
         <MaintenanceError />
       ) : (
         <QueryClientProvider client={queryClient}>
-          <ThemeProvider>
-            <FontProvider>
-              <DirectionProvider>
-                <LanguageProvider>
-                  <RouterProvider router={router} />
-                </LanguageProvider>
-              </DirectionProvider>
-            </FontProvider>
-          </ThemeProvider>
+          <ClerkProvider
+            publishableKey={clerkPublishableKey ?? ''}
+            signInUrl='/clerk/sign-in'
+            signUpUrl='/clerk/sign-up'
+            signInFallbackRedirectUrl='/'
+            signUpFallbackRedirectUrl='/'
+          >
+            <ThemeProvider>
+              <FontProvider>
+                <DirectionProvider>
+                  <LanguageProvider>
+                    <RouterProvider router={router} />
+                  </LanguageProvider>
+                </DirectionProvider>
+              </FontProvider>
+            </ThemeProvider>
+          </ClerkProvider>
         </QueryClientProvider>
       )}
     </StrictMode>
